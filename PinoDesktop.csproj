@@ -1,0 +1,27 @@
+﻿
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0-windows</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UseWPF>true</UseWPF>
+        <UseWindowsForms>true</UseWindowsForms>
+        <ApplicationIcon>Assets\Branding\Pino.ico</ApplicationIcon>
+        <AssemblyName>Pino</AssemblyName>
+        <RootNamespace>PinoDesktop</RootNamespace>
+        <Product>Pino</Product>
+        <Description>A little life alongside yours.</Description>
+        <Version>0.1.0</Version>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Using Remove="System.Windows.Forms"/>
+        <Using Remove="System.Drawing"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="Assets\Sprites\**\*.png"/>
+        <Resource Include="Assets\Branding\Pino.ico"/>
+    </ItemGroup>
+</Project>

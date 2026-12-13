@@ -1,7 +1,7 @@
 
 using System.Text.Json.Serialization;
 
-namespace PinosWatch.Models;
+namespace PinoDesktop.Models;
 
 public sealed record PinoState
 {

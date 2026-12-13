@@ -3,16 +3,17 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using PinosWatch.Controllers;
-using PinosWatch.Models;
-using PinosWatch.Services;
+using PinoDesktop.Controllers;
+using PinoDesktop.Models;
+using PinoDesktop.Services;
 
-namespace PinosWatch;
+namespace PinoDesktop;
 
 public partial class MainWindow : Window
 {
     private readonly AnimationController _animationController;
     private readonly MovementController _movementController;
+    private readonly TrayController _trayController;
     private CancellationTokenSource? _pollCancellation;
 
     public MainWindow()
@@ -21,6 +22,7 @@ public partial class MainWindow : Window
 
         _animationController = new AnimationController(CompanionImage);
         _movementController = new MovementController(this, CompanionImage, _animationController);
+        _trayController = new TrayController(this);
     }
 
     private async void Window_Loaded(
@@ -189,6 +191,7 @@ public partial class MainWindow : Window
     {
         _pollCancellation?.Cancel();
 
+        _trayController.Dispose();
         _movementController.Dispose();
         _animationController.Dispose();
 

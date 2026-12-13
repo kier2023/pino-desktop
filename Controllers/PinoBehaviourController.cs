@@ -1,7 +1,7 @@
 
-using PinosWatch.Models;
+using PinoDesktop.Models;
 
-namespace PinosWatch.Controllers;
+namespace PinoDesktop.Controllers;
 
 public static class PinoBehaviourController
 {

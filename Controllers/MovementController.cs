@@ -1,11 +1,10 @@
-
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
 
-namespace PinosWatch.Controllers;
+namespace PinoDesktop.Controllers;
 
 public sealed class MovementController : IDisposable
 {
@@ -43,7 +42,7 @@ public sealed class MovementController : IDisposable
 
         _clock.Restart();
 
-        if (!_window.IsLoaded || _isPaused || _image.ContextMenu?.IsOpen == true || _animationController.CurrentAnimation != "BirdWalk")
+        if (!_window.IsVisible || !_window.IsLoaded || _isPaused || _image.ContextMenu?.IsOpen == true || _animationController.CurrentAnimation != "BirdWalk")
         {
             _targetX = null;
             return;

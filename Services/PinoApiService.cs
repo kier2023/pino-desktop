@@ -3,9 +3,9 @@
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
-using PinosWatch.Models;
+using PinoDesktop.Models;
 
-namespace PinosWatch.Services;
+namespace PinoDesktop.Services;
 
 public sealed class PinoApiService : IDisposable
 {

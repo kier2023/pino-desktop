@@ -3,7 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-namespace PinosWatch.Controllers;
+namespace PinoDesktop.Controllers;
 
 public sealed class AnimationController : IDisposable
 {

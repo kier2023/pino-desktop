@@ -327,3 +327,6 @@ ehthumbs_vista.db
 [Dd]esktop.ini
 $RECYCLE.BIN/
 *.lnk
+
+# Character-derived branding pending redistribution approval
+/Assets/Branding/
