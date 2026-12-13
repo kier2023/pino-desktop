@@ -1,6 +1,7 @@
 ﻿
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
+        <StartupObject>PinoDesktop.App</StartupObject>
         <OutputType>WinExe</OutputType>
         <TargetFramework>net10.0-windows</TargetFramework>
         <Nullable>enable</Nullable>
@@ -18,13 +19,22 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Using Remove="System.Windows.Forms"/>
-        <Using Remove="System.Drawing"/>
+        <ApplicationDefinition Remove="App.xaml"/>
+        <Page Include="App.xaml"/>
     </ItemGroup>
 
     <ItemGroup>
-        <Resource Include="Assets\Sprites\**\*.png"/>
-        <Resource Include="Assets\Branding\Pino.ico"/>
-        <Resource Include="Assets\Branding\Pino.png"/>
+        <Using Remove="System.Windows.Forms" />
+        <Using Remove="System.Drawing" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Resource Include="Assets\Sprites\**\*.png" />
+        <Resource Include="Assets\Branding\Pino.ico" />
+        <Resource Include="Assets\Branding\Pino.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Velopack" Version="1.2.161" />
     </ItemGroup>
 </Project>

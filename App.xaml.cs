@@ -1,5 +1,6 @@
 using System.Threading;
 using System.Windows;
+using Velopack;
 
 namespace PinoDesktop;
 
@@ -7,6 +8,19 @@ public partial class App : Application
 {
     private Mutex? _instanceMutex;
     private bool _ownsMutex;
+
+    [STAThread]
+    private static void Main()
+    {
+        VelopackApp.Build()
+            .SetAutoApplyOnStartup(false)
+            .Run();
+
+        var app = new App();
+
+        app.InitializeComponent();
+        app.Run();
+    }
 
     protected override void OnStartup(StartupEventArgs e)
     {

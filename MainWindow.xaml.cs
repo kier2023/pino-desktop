@@ -88,6 +88,7 @@ public partial class MainWindow : Window
         RestoreWindowPosition();
 
         _animationController.Play("Idle1");
+        _trayController.StartUpdateChecks();
 
         CompanionImage.ToolTip = "Connecting to Pino's world...";
 

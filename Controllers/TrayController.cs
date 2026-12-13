@@ -14,6 +14,7 @@ public sealed class TrayController : IDisposable
     private readonly Forms.ContextMenuStrip _menu;
     private readonly Forms.ToolStripMenuItem _visibilityItem;
     private readonly Icon _trayIcon;
+    private readonly UpdateController _updateController;
 
     private bool _disposed;
 
@@ -26,7 +27,7 @@ public sealed class TrayController : IDisposable
         Action<int> setCompanionSize)
     {
         _window = window;
-
+        _updateController = new UpdateController(new UpdateService());
         _visibilityItem = new Forms.ToolStripMenuItem("Hide Pino");
         _visibilityItem.Click += (_, _) => ToggleVisibility();
 
@@ -62,6 +63,15 @@ public sealed class TrayController : IDisposable
         _menu.Items.Add(CreateStartupToggle());
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Visit pinos.world", null, (_, _) => OpenWebsite());
+
+        var updateItem = new Forms.ToolStripMenuItem("Check for updates");
+
+        updateItem.Click += async (_, _) => await _updateController.CheckAsync(true);
+
+        _updateController.StatusChanged += status => updateItem.Text = status;
+
+        _menu.Items.Add(updateItem);
+
         _menu.Items.Add("About Pino", null, (_, _) => ShowAbout());
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Exit", null, (_, _) => Application.Current.Shutdown());
@@ -83,6 +93,11 @@ public sealed class TrayController : IDisposable
         };
 
         _notifyIcon.DoubleClick += (_, _) => ToggleVisibility();
+    }
+
+    public void StartUpdateChecks()
+    {
+        _updateController.Start();
     }
 
     private static Forms.ToolStripMenuItem CreateToggle(
@@ -210,7 +225,7 @@ public sealed class TrayController : IDisposable
         }
 
         _disposed = true;
-
+        _updateController.Dispose();
         _notifyIcon.Visible = false;
         _notifyIcon.Dispose();
         _menu.Dispose();
