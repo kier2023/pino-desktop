@@ -13,6 +13,8 @@
         <Product>Pino</Product>
         <Description>A little life alongside yours.</Description>
         <Version>0.1.0</Version>
+        <ApplicationManifest>app.manifest</ApplicationManifest>
+        <NoWarn>$(NoWarn);WFO0003</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>

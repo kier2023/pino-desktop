@@ -3,20 +3,25 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
+using PinoDesktop.Services;
 
 namespace PinoDesktop.Controllers;
 
 public sealed class MovementController : IDisposable
 {
     private const double MovementSpeed = 65.0;
+
     private readonly Window _window;
     private readonly Image _image;
     private readonly AnimationController _animationController;
     private readonly DispatcherTimer _timer;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
     private readonly ScaleTransform _direction = new(1, 1);
-    private double? _targetX;
+
+    private int? _targetX;
+    private string? _monitorName;
     private bool _isPaused;
+
     public bool IsEnabled { get; set; } = true;
 
     public MovementController(Window window, Image image, AnimationController animationController)
@@ -24,6 +29,7 @@ public sealed class MovementController : IDisposable
         _window = window;
         _image = image;
         _animationController = animationController;
+
         _image.RenderTransformOrigin = new Point(0.5, 0.5);
         _image.RenderTransform = _direction;
 
@@ -42,43 +48,74 @@ public sealed class MovementController : IDisposable
 
         _clock.Restart();
 
-        if (!_window.IsVisible || !_window.IsLoaded || !IsEnabled || _isPaused || _image.ContextMenu?.IsOpen == true || _animationController.CurrentAnimation != "BirdWalk")
+        if (!_window.IsLoaded ||
+            !_window.IsVisible ||
+            !IsEnabled ||
+            _isPaused ||
+            _image.ContextMenu?.IsOpen == true ||
+            _animationController.CurrentAnimation != "BirdWalk")
         {
             _targetX = null;
             return;
         }
 
-        var workArea = SystemParameters.WorkArea;
+        if (!DesktopGeometry.TryGetBounds(_window, out var bounds))
+        {
+            return;
+        }
 
-        double minimumX = workArea.Left;
-        double maximumX = workArea.Right - _window.ActualWidth;
+        var screen = DesktopGeometry.GetScreen(_window);
+        var workArea = screen.WorkingArea;
 
-        if (maximumX <= minimumX || _window.Left < minimumX || _window.Left > maximumX || _window.Top < workArea.Top || _window.Top + _window.ActualHeight > workArea.Bottom)
+        if (_monitorName != screen.DeviceName)
+        {
+            _monitorName = screen.DeviceName;
+            _targetX = null;
+        }
+
+        int minimumX = workArea.Left;
+        int maximumX = workArea.Right - bounds.Width;
+        int maximumY = workArea.Bottom - bounds.Height;
+
+        if (maximumX <= minimumX || maximumY < workArea.Top)
         {
             _targetX = null;
             return;
         }
 
-        _targetX ??= minimumX + Random.Shared.NextDouble() * (maximumX - minimumX);
+        int currentX = Math.Clamp(bounds.Left, minimumX, maximumX);
+        int currentY = Math.Clamp(bounds.Top, workArea.Top, maximumY);
 
-        double distance = _targetX.Value - _window.Left;
+        _targetX ??= Random.Shared.Next(minimumX, maximumX + 1);
+        _targetX = Math.Clamp(_targetX.Value, minimumX, maximumX);
 
-        if (Math.Abs(distance) < 1.0)
+        int distance = _targetX.Value - currentX;
+
+        if (distance == 0)
         {
             _targetX = null;
+
+            DesktopGeometry.TryMove(_window, currentX, currentY);
             return;
         }
 
-        double direction = Math.Sign(distance);
-        double movement = Math.Min(Math.Abs(distance), MovementSpeed * elapsed);
+        double dpiScale = VisualTreeHelper.GetDpi(_window).DpiScaleX;
+        double speed = MovementSpeed * dpiScale;
+        int direction = Math.Sign(distance);
+
+        int movement = (int)Math.Round(
+            Math.Min(Math.Abs(distance), speed * elapsed)
+        );
 
         _direction.ScaleX = direction;
 
-        _window.Left = Math.Clamp(
-            _window.Left + movement * direction,
+        int nextX = Math.Clamp(
+            currentX + movement * direction,
             minimumX,
             maximumX
         );
+
+        DesktopGeometry.TryMove(_window, nextX, currentY);
     }
 
     public void Pause()

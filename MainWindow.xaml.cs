@@ -6,6 +6,8 @@ using System.Windows.Input;
 using PinoDesktop.Controllers;
 using PinoDesktop.Models;
 using PinoDesktop.Services;
+using System.Windows.Threading;
+using System.ComponentModel;
 
 namespace PinoDesktop;
 
@@ -68,6 +70,23 @@ public partial class MainWindow : Window
 
     private void RestoreWindowPosition()
     {
+        if (_settings.ScreenLeft is int x && _settings.ScreenTop is int y)
+        {
+            var screen = DesktopGeometry.GetScreen(x, y);
+
+            DesktopGeometry.TryMoveWithin(this, screen.WorkingArea, x, y);
+
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+            {
+                if (IsLoaded && IsVisible)
+                {
+                    DesktopGeometry.TryMoveWithin(this, screen.WorkingArea, x, y);
+                }
+            }));
+
+            return;
+        }
+
         var workArea = SystemParameters.WorkArea;
 
         double maximumLeft = Math.Max(workArea.Left, workArea.Right - Width);
@@ -92,10 +111,12 @@ public partial class MainWindow : Window
 
     private void SaveSettings()
     {
+        bool hasBounds = DesktopGeometry.TryGetBounds(this, out var bounds);
+
         var settings = new AppSettings
         {
-            WindowLeft = double.IsFinite(Left) ? Left : null,
-            WindowTop = double.IsFinite(Top) ? Top : null,
+            ScreenLeft = hasBounds ? bounds.Left : _settings.ScreenLeft,
+            ScreenTop = hasBounds ? bounds.Top : _settings.ScreenTop,
             AlwaysOnTop = Topmost,
             AutonomousMovement = _movementController.IsEnabled,
             ShowThoughtBubbles = ThoughtBubble.Visibility == Visibility.Visible
@@ -218,10 +239,18 @@ public partial class MainWindow : Window
         Application.Current.Shutdown();
     }
 
+    protected override void OnClosing(CancelEventArgs e)
+    {
+        base.OnClosing(e);
+
+        if (!e.Cancel)
+        {
+            SaveSettings();
+        }
+    }
+
     protected override void OnClosed(EventArgs e)
     {
-        SaveSettings();
-
         _pollCancellation?.Cancel();
 
         _trayController.Dispose();
