@@ -11,31 +11,49 @@ public sealed class TrayController : IDisposable
     private readonly Forms.NotifyIcon _notifyIcon;
     private readonly Forms.ContextMenuStrip _menu;
     private readonly Forms.ToolStripMenuItem _visibilityItem;
-    private readonly Forms.ToolStripMenuItem _topmostItem;
     private readonly Icon _trayIcon;
 
     private bool _disposed;
 
-    public TrayController(Window window)
+    public TrayController(
+        Window window,
+        MovementController movementController,
+        FrameworkElement thoughtBubble,
+        Action saveSettings)
     {
         _window = window;
+
         _visibilityItem = new Forms.ToolStripMenuItem("Hide Pino");
         _visibilityItem.Click += (_, _) => ToggleVisibility();
-        _topmostItem = new Forms.ToolStripMenuItem("Always on top")
-        {
-            Checked = _window.Topmost
-        };
-
-        _topmostItem.Click += (_, _) =>
-        {
-            _window.Topmost = !_window.Topmost;
-            _topmostItem.Checked = _window.Topmost;
-        };
 
         _menu = new Forms.ContextMenuStrip();
 
         _menu.Items.Add(_visibilityItem);
-        _menu.Items.Add(_topmostItem);
+        _menu.Items.Add(new Forms.ToolStripSeparator());
+
+        _menu.Items.Add(CreateToggle(
+            "Always on top",
+            _window.Topmost,
+            enabled => _window.Topmost = enabled,
+            saveSettings
+        ));
+
+        _menu.Items.Add(CreateToggle(
+            "Autonomous movement",
+            movementController.IsEnabled,
+            enabled => movementController.IsEnabled = enabled,
+            saveSettings
+        ));
+
+        _menu.Items.Add(CreateToggle(
+            "Show thought bubbles",
+            thoughtBubble.Visibility == Visibility.Visible,
+            enabled => thoughtBubble.Visibility = enabled
+                ? Visibility.Visible
+                : Visibility.Collapsed,
+            saveSettings
+        ));
+
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Visit pinos.world", null, (_, _) => OpenWebsite());
         _menu.Items.Add("About Pino", null, (_, _) => ShowAbout());
@@ -44,10 +62,11 @@ public sealed class TrayController : IDisposable
 
         var iconUri = new Uri("pack://application:,,,/Assets/Branding/Pino.ico", UriKind.Absolute);
 
-        using var iconStream = Application.GetResourceStream(iconUri)?.Stream
-            ?? throw new InvalidOperationException("Pino icon resource not found.");
+        using var iconStream = Application.GetResourceStream(iconUri)?.Stream ?? throw new InvalidOperationException("Pino icon resource not found.");
 
-        _trayIcon = new Icon(iconStream);
+        using var icon = new Icon(iconStream);
+
+        _trayIcon = (Icon)icon.Clone();
 
         _notifyIcon = new Forms.NotifyIcon
         {
@@ -58,6 +77,27 @@ public sealed class TrayController : IDisposable
         };
 
         _notifyIcon.DoubleClick += (_, _) => ToggleVisibility();
+    }
+
+    private static Forms.ToolStripMenuItem CreateToggle(
+        string title,
+        bool initialValue,
+        Action<bool> apply,
+        Action saveSettings)
+    {
+        var item = new Forms.ToolStripMenuItem(title)
+        {
+            Checked = initialValue,
+            CheckOnClick = true
+        };
+
+        item.Click += (_, _) =>
+        {
+            apply(item.Checked);
+            saveSettings();
+        };
+
+        return item;
     }
 
     private void ToggleVisibility()
@@ -88,6 +128,7 @@ public sealed class TrayController : IDisposable
         MessageBox.Show(
             "Pino\n" +
             "A little life alongside yours.\n\n" +
+            "Version 0.1.0\n\n" +
             "An unofficial desktop companion for Pino.\n" +
             "Inspired by pinos.world.",
             "About Pino",

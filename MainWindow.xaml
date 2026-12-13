@@ -22,7 +22,8 @@
             <RowDefinition Height="180"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0"
+        <StackPanel x:Name="ThoughtBubble" 
+                Grid.Row="0"
                 Width="280"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Bottom">

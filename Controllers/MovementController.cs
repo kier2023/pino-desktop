@@ -9,7 +9,6 @@ namespace PinoDesktop.Controllers;
 public sealed class MovementController : IDisposable
 {
     private const double MovementSpeed = 65.0;
-
     private readonly Window _window;
     private readonly Image _image;
     private readonly AnimationController _animationController;
@@ -18,6 +17,7 @@ public sealed class MovementController : IDisposable
     private readonly ScaleTransform _direction = new(1, 1);
     private double? _targetX;
     private bool _isPaused;
+    public bool IsEnabled { get; set; } = true;
 
     public MovementController(Window window, Image image, AnimationController animationController)
     {
@@ -42,7 +42,7 @@ public sealed class MovementController : IDisposable
 
         _clock.Restart();
 
-        if (!_window.IsVisible || !_window.IsLoaded || _isPaused || _image.ContextMenu?.IsOpen == true || _animationController.CurrentAnimation != "BirdWalk")
+        if (!_window.IsVisible || !_window.IsLoaded || !IsEnabled || _isPaused || _image.ContextMenu?.IsOpen == true || _animationController.CurrentAnimation != "BirdWalk")
         {
             _targetX = null;
             return;

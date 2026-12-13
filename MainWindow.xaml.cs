@@ -14,30 +14,35 @@ public partial class MainWindow : Window
     private readonly AnimationController _animationController;
     private readonly MovementController _movementController;
     private readonly TrayController _trayController;
+    private readonly AppSettings _settings = SettingsService.Load();
     private CancellationTokenSource? _pollCancellation;
 
     public MainWindow()
     {
         InitializeComponent();
 
+        Topmost = _settings.AlwaysOnTop;
+
+        ThoughtBubble.Visibility = _settings.ShowThoughtBubbles ? Visibility.Visible : Visibility.Collapsed;
+
         _animationController = new AnimationController(CompanionImage);
-        _movementController = new MovementController(this, CompanionImage, _animationController);
-        _trayController = new TrayController(this);
+
+        _movementController = new MovementController(this, CompanionImage, _animationController)
+        {
+            IsEnabled = _settings.AutonomousMovement
+        };
+
+        _trayController = new TrayController(this, _movementController, ThoughtBubble, SaveSettings);
     }
 
-    private async void Window_Loaded(
-        object sender,
-        RoutedEventArgs e)
+    private async void Window_Loaded(object sender, RoutedEventArgs e)
     {
         if (_pollCancellation is not null)
         {
             return;
         }
 
-        var workArea = SystemParameters.WorkArea;
-
-        Left = workArea.Right - Width - 24;
-        Top = workArea.Bottom - Height - 24;
+        RestoreWindowPosition();
 
         _animationController.Play("Idle1");
 
@@ -51,8 +56,7 @@ public partial class MainWindow : Window
         {
             await PollPinoAsync(cancellation.Token);
         }
-        catch (OperationCanceledException)
-            when (cancellation.IsCancellationRequested)
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
         {
             // Normal application shutdown.
         }
@@ -62,8 +66,45 @@ public partial class MainWindow : Window
         }
     }
 
-    private async Task PollPinoAsync(
-        CancellationToken cancellationToken)
+    private void RestoreWindowPosition()
+    {
+        var workArea = SystemParameters.WorkArea;
+
+        double maximumLeft = Math.Max(workArea.Left, workArea.Right - Width);
+        double maximumTop = Math.Max(workArea.Top, workArea.Bottom - Height);
+
+        double left = _settings.WindowLeft ?? maximumLeft - 24;
+        double top = _settings.WindowTop ?? maximumTop - 24;
+
+        if (!double.IsFinite(left))
+        {
+            left = maximumLeft - 24;
+        }
+
+        if (!double.IsFinite(top))
+        {
+            top = maximumTop - 24;
+        }
+
+        Left = Math.Clamp(left, workArea.Left, maximumLeft);
+        Top = Math.Clamp(top, workArea.Top, maximumTop);
+    }
+
+    private void SaveSettings()
+    {
+        var settings = new AppSettings
+        {
+            WindowLeft = double.IsFinite(Left) ? Left : null,
+            WindowTop = double.IsFinite(Top) ? Top : null,
+            AlwaysOnTop = Topmost,
+            AutonomousMovement = _movementController.IsEnabled,
+            ShowThoughtBubbles = ThoughtBubble.Visibility == Visibility.Visible
+        };
+
+        SettingsService.Save(settings);
+    }
+
+    private async Task PollPinoAsync(CancellationToken cancellationToken)
     {
         using var api = new PinoApiService();
 
@@ -75,9 +116,7 @@ public partial class MainWindow : Window
 
             try
             {
-                state = await api.GetStateAsync(
-                    cancellationToken
-                );
+                state = await api.GetStateAsync(cancellationToken);
             }
             catch (Exception exception) when (
                 exception is HttpRequestException or
@@ -102,13 +141,12 @@ public partial class MainWindow : Window
                 BubbleThought.Text = string.Empty;
                 BubbleThought.Visibility = Visibility.Collapsed;
 
-                CompanionImage.ToolTip = "Connection unavailable.\n" + "Retaining last known animation.";
+                CompanionImage.ToolTip = "Connection unavailable.\nRetaining last known animation.";
             }
 
             await Task.Delay(delay, cancellationToken);
         }
     }
-
 
     private void ApplyPinoState(PinoState state)
     {
@@ -121,7 +159,6 @@ public partial class MainWindow : Window
         bool hasThought = !string.IsNullOrWhiteSpace(state.Thought);
 
         BubbleThought.Text = hasThought ? $"“{state.Thought}”" : string.Empty;
-
         BubbleThought.Visibility = hasThought ? Visibility.Visible : Visibility.Collapsed;
 
         CompanionImage.ToolTip =
@@ -133,11 +170,7 @@ public partial class MainWindow : Window
             $"Reported at: {state.At.ToLocalTime():HH:mm:ss}";
     }
 
-
-
-    private void Animation_Click(
-        object sender,
-        RoutedEventArgs e)
+    private void Animation_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not MenuItem item ||
             item.Tag is not string animationName)
@@ -180,15 +213,15 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Exit_Click(
-        object sender,
-        RoutedEventArgs e)
+    private void Exit_Click(object sender, RoutedEventArgs e)
     {
         Application.Current.Shutdown();
     }
 
     protected override void OnClosed(EventArgs e)
     {
+        SaveSettings();
+
         _pollCancellation?.Cancel();
 
         _trayController.Dispose();
