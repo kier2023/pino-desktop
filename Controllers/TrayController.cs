@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Windows;
 using Forms = System.Windows.Forms;
+using PinoDesktop.Services;
 
 namespace PinoDesktop.Controllers;
 
@@ -57,7 +58,7 @@ public sealed class TrayController : IDisposable
         ));
 
         _menu.Items.Add(CreateSizeMenu(sizePercent, setCompanionSize));
-
+        _menu.Items.Add(CreateStartupToggle());
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Visit pinos.world", null, (_, _) => OpenWebsite());
         _menu.Items.Add("About Pino", null, (_, _) => ShowAbout());
@@ -139,6 +140,35 @@ public sealed class TrayController : IDisposable
         }
 
         return menu;
+    }
+
+    private static Forms.ToolStripMenuItem CreateStartupToggle()
+    {
+        var item = new Forms.ToolStripMenuItem("Start with Windows")
+        {
+            Checked = StartupService.IsEnabled(),
+            CheckOnClick = false
+        };
+
+        item.Click += (_, _) =>
+        {
+            bool enabled = !item.Checked;
+
+            if (StartupService.SetEnabled(enabled))
+            {
+                item.Checked = enabled;
+                return;
+            }
+
+            MessageBox.Show(
+                "Unable to update the Windows startup preference.",
+                "Pino",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning
+            );
+        };
+
+        return item;
     }
 
     private void ToggleVisibility()
