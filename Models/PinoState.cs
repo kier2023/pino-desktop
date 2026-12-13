@@ -39,6 +39,6 @@ public sealed record PinoNeeds
 public sealed record PinoWorld
 {
     public required string Name { get; init; }
-    public required int Day { get; init; }
-    public required string Time { get; init; }
+    public int? Day { get; init; }
+    public string? Time { get; init; }
 }

@@ -177,6 +177,7 @@ public partial class MainWindow : Window
             var delay = PinoApiService.RefreshInterval;
 
             PinoState? state = null;
+            string? failureDetails = null;
 
             try
             {
@@ -188,6 +189,9 @@ public partial class MainWindow : Window
                 OperationCanceledException)
             {
                 cancellationToken.ThrowIfCancellationRequested();
+
+                System.Diagnostics.Debug.WriteLine($"Pino API error: {exception}");
+                failureDetails = exception.Message;
 
                 delay = PinoApiService.RetryInterval;
             }
@@ -205,7 +209,7 @@ public partial class MainWindow : Window
                 BubbleThought.Text = string.Empty;
                 BubbleThought.Visibility = Visibility.Collapsed;
 
-                CompanionImage.ToolTip = "Connection unavailable.\nRetaining last known animation.";
+                CompanionImage.ToolTip = failureDetails ?? "Unknown connection error.";
             }
 
             await Task.Delay(delay, cancellationToken);
@@ -227,7 +231,7 @@ public partial class MainWindow : Window
 
         CompanionImage.ToolTip =
             $"{state.Name}\n" +
-            $"{state.World.Name} | {state.World.Time}\n\n" +
+            $"{state.World.Name} | {state.World.Time ?? "Time unavailable"}\n\n" +
             $"Activity: {state.Doing ?? "Unknown"}\n" +
             $"Mood: {state.Feeling.Mood:P0}\n" +
             $"Energy: {state.Feeling.Energy:P0}\n\n" +
