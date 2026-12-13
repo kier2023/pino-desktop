@@ -26,11 +26,9 @@ original Pino project:
 No ownership of the original character or associated intellectual property
 is claimed by Pino Desktop.
 
-The original developer has been contacted regarding consent for public
-distribution.
+Permission to publicly distribute Pino Desktop was granted by the original creator, 3eyes, on 13 December 2026.
 
-Redistribution permission remains pending. Public accessibility of the
-original assets does not constitute a redistribution licence.
+This permission does not transfer ownership of the original character or place its associated assets under the MIT licence.
 
 ## Software Dependencies
 

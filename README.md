@@ -160,15 +160,13 @@ Additional authorised assets are required to build and run the complete companio
 
 ## Creator Consent and Respect for the Original Project
 
-Pino Desktop is an independently developed, non-commercial fan project created out of genuine appreciation for pinos.world and its creator.
+On 13 December 2026, the original creator of Pino, 3eyes, kindly granted permission for the public release of Pino Desktop.
 
-I have contacted the developer of pinos.world to seek consent for the public distribution of this companion, including the use of the original character model, animations and character-derived artwork.
+We are incredibly grateful for his support and encouragement.
 
-I recognise that public accessibility of these assets does not constitute permission to redistribute them, and I do not claim ownership of the original character or its associated intellectual property.
+Pino Desktop remains an independent, non-commercial fan project. All rights to the original character and associated intellectual property remain with their respective rights holders.
 
-Should the original developer express any concerns or request that this project be withdrawn, I will respect their wishes, cease public distribution and remove this repository and its associated releases from public view.
-
-This project exists to celebrate Pino, not to compete with, commercialise or undermine the original project.
+Should the original creator request that this project be withdrawn, we will respect his wishes, cease public distribution and remove the repository and its associated releases from public view.
 
 ## Acknowledgements
 
