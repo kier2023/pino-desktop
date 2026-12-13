@@ -162,11 +162,11 @@ Additional authorised assets are required to build and run the complete companio
 
 On 13 December 2026, the original creator of Pino, 3eyes, kindly granted permission for the public release of Pino Desktop.
 
-We are incredibly grateful for his support and encouragement.
+I am incredibly grateful for his support and encouragement.
 
 Pino Desktop remains an independent, non-commercial fan project. All rights to the original character and associated intellectual property remain with their respective rights holders.
 
-Should the original creator request that this project be withdrawn, we will respect his wishes, cease public distribution and remove the repository and its associated releases from public view.
+Should the original creator request that this project be withdrawn, I will respect his wishes, cease public distribution and remove the repository and its associated releases from public view.
 
 ## Acknowledgements
 
