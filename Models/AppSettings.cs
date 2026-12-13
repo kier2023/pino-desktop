@@ -6,6 +6,7 @@ public sealed record AppSettings
 {
     public int? ScreenLeft { get; init; }
     public int? ScreenTop { get; init; }
+    public int SizePercent { get; init; } = 100;
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public double? WindowLeft { get; init; }

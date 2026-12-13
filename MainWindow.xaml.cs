@@ -8,6 +8,7 @@ using PinoDesktop.Models;
 using PinoDesktop.Services;
 using System.Windows.Threading;
 using System.ComponentModel;
+using System.Windows.Media;
 
 namespace PinoDesktop;
 
@@ -19,9 +20,16 @@ public partial class MainWindow : Window
     private readonly AppSettings _settings = SettingsService.Load();
     private CancellationTokenSource? _pollCancellation;
 
+    private const double BaseWidth = 320;
+    private const double BaseHeight = 350;
+
+    private int _sizePercent = 100;
+
     public MainWindow()
     {
         InitializeComponent();
+
+        SetCompanionSize(_settings.SizePercent);
 
         Topmost = _settings.AlwaysOnTop;
 
@@ -34,7 +42,41 @@ public partial class MainWindow : Window
             IsEnabled = _settings.AutonomousMovement
         };
 
-        _trayController = new TrayController(this, _movementController, ThoughtBubble, SaveSettings);
+        _trayController = new TrayController(
+            this,
+            _movementController,
+            ThoughtBubble,
+            SaveSettings,
+            _sizePercent,
+            SetCompanionSize
+        );
+    }
+
+    private void SetCompanionSize(int sizePercent)
+    {
+        _sizePercent = sizePercent is 75 or 100 or 125 or 150 ? sizePercent : 100;
+
+        var screen = IsLoaded ? DesktopGeometry.GetScreen(this) : null;
+
+        double scale = _sizePercent / 100.0;
+
+        CompanionLayout.LayoutTransform = new ScaleTransform(scale, scale);
+
+        Width = BaseWidth * scale;
+        Height = BaseHeight * scale;
+
+        if (screen is not null)
+        {
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(() =>
+            {
+                if (IsLoaded && DesktopGeometry.TryGetBounds(this, out var bounds))
+                {
+                    DesktopGeometry.TryMoveWithin(this, screen.WorkingArea, bounds.Left, bounds.Top);
+
+                    SaveSettings();
+                }
+            }));
+        }
     }
 
     private async void Window_Loaded(object sender, RoutedEventArgs e)
@@ -115,6 +157,7 @@ public partial class MainWindow : Window
 
         var settings = new AppSettings
         {
+            SizePercent = _sizePercent,
             ScreenLeft = hasBounds ? bounds.Left : _settings.ScreenLeft,
             ScreenTop = hasBounds ? bounds.Top : _settings.ScreenTop,
             AlwaysOnTop = Topmost,

@@ -16,7 +16,10 @@
     Loaded="Window_Loaded">
 
 
-    <Grid>
+    <Grid x:Name="CompanionLayout"
+        Width="320"
+        Height="350">
+
         <Grid.RowDefinitions>
             <RowDefinition Height="170"/>
             <RowDefinition Height="180"/>

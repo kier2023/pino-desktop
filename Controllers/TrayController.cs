@@ -19,7 +19,9 @@ public sealed class TrayController : IDisposable
         Window window,
         MovementController movementController,
         FrameworkElement thoughtBubble,
-        Action saveSettings)
+        Action saveSettings,
+        int sizePercent,
+        Action<int> setCompanionSize)
     {
         _window = window;
 
@@ -53,6 +55,8 @@ public sealed class TrayController : IDisposable
                 : Visibility.Collapsed,
             saveSettings
         ));
+
+        _menu.Items.Add(CreateSizeMenu(sizePercent, setCompanionSize));
 
         _menu.Items.Add(new Forms.ToolStripSeparator());
         _menu.Items.Add("Visit pinos.world", null, (_, _) => OpenWebsite());
@@ -98,6 +102,43 @@ public sealed class TrayController : IDisposable
         };
 
         return item;
+    }
+
+    private static Forms.ToolStripMenuItem CreateSizeMenu(int selectedSize, Action<int> apply)
+    {
+        var menu = new Forms.ToolStripMenuItem("Companion size");
+
+        var sizes = new Dictionary<int, string>
+        {
+            [75] = "Small (75%)",
+            [100] = "Normal (100%)",
+            [125] = "Large (125%)",
+            [150] = "Extra large (150%)"
+        };
+
+        foreach (var size in sizes)
+        {
+            var item = new Forms.ToolStripMenuItem(size.Value)
+            {
+                Checked = size.Key == selectedSize
+            };
+
+            item.Click += (_, _) =>
+            {
+                foreach (Forms.ToolStripMenuItem option in menu.DropDownItems)
+                {
+                    option.Checked = false;
+                }
+
+                item.Checked = true;
+
+                apply(size.Key);
+            };
+
+            menu.DropDownItems.Add(item);
+        }
+
+        return menu;
     }
 
     private void ToggleVisibility()
