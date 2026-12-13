@@ -172,7 +172,7 @@ public sealed class TrayController : IDisposable
         return item;
     }
 
-    private void ToggleVisibility()
+    public void ToggleVisibility()
     {
         if (_window.IsVisible)
         {
@@ -186,7 +186,7 @@ public sealed class TrayController : IDisposable
         }
     }
 
-    private static void OpenWebsite()
+    public static void OpenWebsite()
     {
         Process.Start(new ProcessStartInfo
         {
@@ -195,7 +195,7 @@ public sealed class TrayController : IDisposable
         });
     }
 
-    private static void ShowAbout()
+    public static void ShowAbout()
     {
         var window = new AboutWindow();
 

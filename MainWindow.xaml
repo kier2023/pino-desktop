@@ -96,58 +96,16 @@
 
             <Image.ContextMenu>
                 <ContextMenu>
-
-                    <MenuItem Header="Animations">
-
-                        <MenuItem Header="Idle"
-                            Tag="Idle1"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Walk"
-                            Tag="BirdWalk"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Eat"
-                            Tag="Eat1"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Inspect"
-                            Tag="Inspect"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Rummage"
-                            Tag="Rummage"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Sit"
-                            Tag="Sit"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Sleep"
-                            Tag="Sleep"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Watch"
-                            Tag="Watch"
-                            Click="Animation_Click"/>
-
-                        <Separator/>
-
-                        <MenuItem Header="Sit down"
-                            Tag="StandToSit"
-                            Click="Animation_Click"/>
-
-                        <MenuItem Header="Stand up"
-                            Tag="SitToStand"
-                            Click="Animation_Click"/>
-
-                    </MenuItem>
+                    <MenuItem Header="Hide Pino" Click="HidePino_Click"/>
 
                     <Separator/>
 
-                    <MenuItem Header="Exit Pino"
-                        Click="Exit_Click"/>
+                    <MenuItem Header="Visit pinos.world" Click="Website_Click"/>
+                    <MenuItem Header="About Pino" Click="About_Click"/>
 
+                    <Separator/>
+
+                    <MenuItem Header="Exit Pino" Click="Exit_Click"/>
                 </ContextMenu>
             </Image.ContextMenu>
 

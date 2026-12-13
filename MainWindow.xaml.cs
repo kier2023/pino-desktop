@@ -1,7 +1,6 @@
 using System.Net.Http;
 using System.Text.Json;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using PinoDesktop.Controllers;
 using PinoDesktop.Models;
@@ -238,28 +237,19 @@ public partial class MainWindow : Window
             $"Reported at: {state.At.ToLocalTime():HH:mm:ss}";
     }
 
-    private void Animation_Click(object sender, RoutedEventArgs e)
+    private void HidePino_Click(object sender, RoutedEventArgs e)
     {
-        if (sender is not MenuItem item ||
-            item.Tag is not string animationName)
-        {
-            return;
-        }
+        _trayController.ToggleVisibility();
+    }
 
-        switch (animationName)
-        {
-            case "StandToSit":
-                _animationController.Play("Sit");
-                break;
+    private void Website_Click(object sender, RoutedEventArgs e)
+    {
+        TrayController.OpenWebsite();
+    }
 
-            case "SitToStand":
-                _animationController.Play("Idle1");
-                break;
-
-            default:
-                _animationController.Play(animationName);
-                break;
-        }
+    private void About_Click(object sender, RoutedEventArgs e)
+    {
+        TrayController.ShowAbout();
     }
 
     private void Companion_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
