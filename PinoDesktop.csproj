@@ -25,5 +25,6 @@
     <ItemGroup>
         <Resource Include="Assets\Sprites\**\*.png"/>
         <Resource Include="Assets\Branding\Pino.ico"/>
+        <Resource Include="Assets\Branding\Pino.png"/>
     </ItemGroup>
 </Project>

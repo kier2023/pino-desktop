@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Windows;
 using Forms = System.Windows.Forms;
 using PinoDesktop.Services;
+using PinoDesktop.Views;
 
 namespace PinoDesktop.Controllers;
 
@@ -196,16 +197,9 @@ public sealed class TrayController : IDisposable
 
     private static void ShowAbout()
     {
-        MessageBox.Show(
-            "Pino\n" +
-            "A little life alongside yours.\n\n" +
-            "Version 0.1.0\n\n" +
-            "An unofficial desktop companion for Pino.\n" +
-            "Inspired by pinos.world.",
-            "About Pino",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information
-        );
+        var window = new AboutWindow();
+
+        window.ShowDialog();
     }
 
     public void Dispose()

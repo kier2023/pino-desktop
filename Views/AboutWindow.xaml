@@ -1,0 +1,82 @@
+<Window x:Class="PinoDesktop.Views.AboutWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="About Pino"
+    Icon="/Assets/Branding/Pino.ico"
+    Width="380"
+    SizeToContent="Height"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    ShowInTaskbar="False"
+    Background="#FFF9F0"
+    FontFamily="Segoe UI">
+
+    <StackPanel>
+        <Border Background="#E7DAFC" Padding="24">
+            <StackPanel>
+                <Image Source="/Assets/Branding/Pino.png"
+                    Width="100"
+                    Height="100"
+                    RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                <TextBlock Text="Pino"
+                    FontSize="32"
+                    FontWeight="SemiBold"
+                    Foreground="#42335C"
+                    HorizontalAlignment="Center"
+                    Margin="0,12,0,0"/>
+
+                <TextBlock Text="A little life alongside yours."
+                    FontSize="13"
+                    FontStyle="Italic"
+                    Foreground="#695581"
+                    HorizontalAlignment="Center"
+                    Margin="0,4,0,0"/>
+
+                <TextBlock x:Name="VersionText"
+                    Foreground="#695581"
+                    HorizontalAlignment="Center"
+                    Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Margin="24">
+            <TextBlock Text="A little piece of Pino's world, living alongside you on your desktop."
+                Foreground="#55483D"
+                FontSize="14"
+                TextAlignment="Center"
+                TextWrapping="Wrap"/>
+
+            <Border Height="1"
+                Background="#E5DCD2"
+                Margin="0,20"/>
+
+            <TextBlock Text="An independent, unofficial companion for Windows."
+                Foreground="#75675C"
+                TextAlignment="Center"
+                TextWrapping="Wrap"/>
+
+            <TextBlock Text="With appreciation for the creator of Pino and his wonderful little world."
+                Foreground="#75675C"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                Margin="0,12,0,0"/>
+
+            <TextBlock HorizontalAlignment="Center" Margin="0,18">
+                <Hyperlink Foreground="#7654AC" Click="Website_Click">
+                    Visit pinos.world
+                </Hyperlink>
+            </TextBlock>
+
+            <Button Content="Close"
+                Width="110"
+                Height="34"
+                Background="#E7DAFC"
+                Foreground="#42335C"
+                BorderThickness="0"
+                Cursor="Hand"
+                IsCancel="True"
+                Click="Close_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
