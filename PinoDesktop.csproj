@@ -37,4 +37,10 @@
     <ItemGroup>
       <PackageReference Include="Velopack" Version="1.2.161" />
     </ItemGroup>
+
+    <ItemGroup>
+        <None Update="LICENSE;THIRD-PARTY-NOTICES.md;docs\licenses\**\*">
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </None>
+    </ItemGroup>
 </Project>

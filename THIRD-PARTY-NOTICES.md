@@ -44,6 +44,16 @@ Pino Desktop incorporates or relies upon third-party software, including:
 Each dependency remains subject to its respective licence terms and
 copyright notices.
 
+Original dependency licences and available vendor notices are preserved in
+`docs/licenses/` and included automatically in published application builds.
+
+The current distribution uses:
+
+- .NET Runtime 10.0.16
+- Windows Desktop Runtime 10.0.16
+- Velopack 1.2.161
+
+
 ## Development Tools
 
 Blender and Python are used during development to prepare character
