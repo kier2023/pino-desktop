@@ -12,7 +12,7 @@ namespace PinosWatch;
 public partial class MainWindow : Window
 {
     private readonly AnimationController _animationController;
-
+    private readonly MovementController _movementController;
     private CancellationTokenSource? _pollCancellation;
 
     public MainWindow()
@@ -20,6 +20,7 @@ public partial class MainWindow : Window
         InitializeComponent();
 
         _animationController = new AnimationController(CompanionImage);
+        _movementController = new MovementController(this, CompanionImage, _animationController);
     }
 
     private async void Window_Loaded(
@@ -158,13 +159,22 @@ public partial class MainWindow : Window
         }
     }
 
-    private void Companion_MouseLeftButtonDown(
-        object sender,
-        MouseButtonEventArgs e)
+    private void Companion_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        if (e.LeftButton == MouseButtonState.Pressed)
+        if (e.LeftButton != MouseButtonState.Pressed)
+        {
+            return;
+        }
+
+        _movementController.Pause();
+
+        try
         {
             DragMove();
+        }
+        finally
+        {
+            _movementController.Resume();
         }
     }
 
@@ -179,6 +189,7 @@ public partial class MainWindow : Window
     {
         _pollCancellation?.Cancel();
 
+        _movementController.Dispose();
         _animationController.Dispose();
 
         base.OnClosed(e);
