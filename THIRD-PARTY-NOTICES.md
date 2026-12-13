@@ -1,0 +1,70 @@
+
+# Third-Party Notices
+
+## Licence Scope
+
+The MIT licence accompanying Pino Desktop applies to the original application
+source code authored for this project.
+
+It does not grant rights over third-party character assets, artwork,
+animations, external services or software dependencies.
+
+## Pino and pinos.world
+
+Original project: https://pinos.world
+
+The following materials originate from, depict or are derived from the
+original Pino project:
+
+- Original Pino character model.
+- Original character animations.
+- Rendered animation sprites.
+- Character-derived application branding and iconography.
+- Promotional screenshots and demonstration recordings.
+- Publicly accessible character activities, thoughts and world information.
+
+No ownership of the original character or associated intellectual property
+is claimed by Pino Desktop.
+
+The original developer has been contacted regarding consent for public
+distribution.
+
+Redistribution permission remains pending. Public accessibility of the
+original assets does not constitute a redistribution licence.
+
+## Software Dependencies
+
+Pino Desktop incorporates or relies upon third-party software, including:
+
+- Microsoft .NET
+- Windows Presentation Foundation (WPF)
+- Windows Forms
+- Velopack
+
+Each dependency remains subject to its respective licence terms and
+copyright notices.
+
+## Development Tools
+
+Blender and Python are used during development to prepare character
+animation assets. Neither is required to run the distributed companion.
+
+## External Services
+
+Pino Desktop communicates with:
+
+- pinos.world for public character state.
+- GitHub for application update discovery and delivery.
+
+These services are independently operated and subject to their respective
+terms and policies.
+
+## Independence
+
+Pino Desktop is an unofficial, independently developed fan project.
+
+It is not affiliated with, endorsed by or officially maintained by the
+original Pino project.
+
+Should the original developer request withdrawal, we will respect their
+wishes and cease public distribution.
